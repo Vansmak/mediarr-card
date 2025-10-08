@@ -15,7 +15,7 @@ export class SeerSection extends BaseSection {
       1: { text: 'Pending', icon: 'mdi:clock-outline', class: 'status-pending' },
       2: { text: 'Approved', icon: 'mdi:check-circle-outline', class: 'status-approved' },
       3: { text: 'Declined', icon: 'mdi:close-circle-outline', class: 'status-declined' },
-      4: { text: 'Available', icon: 'mdi:download-circle-outline', class: 'status-available' }
+      5: { text: 'Available', icon: 'mdi:download-circle-outline', class: 'status-available' }
     };
   }
 
@@ -93,10 +93,14 @@ export class SeerSection extends BaseSection {
     }
 
     // First try to match by TMDb ID
-    const tmdbId = item.tmdbId || item.id;
+    const tmdbId = item.tmdb_id || item.tmdbId || item.id;
     if (tmdbId) {
       return this.existingRequests.find(request => {
-        const requestTmdbId = request.media?.tmdbId || request.tmdbId;
+        const requestTmdbId =
+          request.media?.tmdb_id ||
+          request.media?.tmdbId ||
+          request.tmdb_id ||
+          request.tmdbId;
         return requestTmdbId === tmdbId;
       });
     }
@@ -120,7 +124,7 @@ export class SeerSection extends BaseSection {
     const year = item.year || '';
     const type = this._determineMediaType(item, sectionKey);
     
-    const tmdbId = item.id;
+    const tmdbId = item.tmdb_id;
     console.log('Item full data:', item);
     console.log('TMDB ID found:', tmdbId);
 
@@ -438,7 +442,7 @@ export class SeerSection extends BaseSection {
 
   _getStatusInfo(statusCode) {
     return this.statusMap[statusCode] || {
-      text: 'Unknown',
+      text: 'Unknown_2',
       icon: 'mdi:help-circle-outline',
       class: 'status-unknown'
     };
