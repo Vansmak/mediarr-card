@@ -15,6 +15,7 @@ export class SeerSection extends BaseSection {
       1: { text: 'Pending', icon: 'mdi:clock-outline', class: 'status-pending' },
       2: { text: 'Approved', icon: 'mdi:check-circle-outline', class: 'status-approved' },
       3: { text: 'Declined', icon: 'mdi:close-circle-outline', class: 'status-declined' },
+      4: { text: 'Processing', icon: 'mdi:cog-sync-outline', class: 'status-processing' },
       5: { text: 'Available', icon: 'mdi:download-circle-outline', class: 'status-available' }
     };
   }
